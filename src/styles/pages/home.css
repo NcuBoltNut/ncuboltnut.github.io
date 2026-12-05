@@ -7,7 +7,7 @@
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  background: #ebb07a;
+  background: #597192;
 }
 .hero-media-wrap { position: absolute; inset: 0; overflow: hidden; transform-origin: center center; will-change: transform, opacity; }
 /* Two stacked layers on the same canvas (2048×1143): the sky (TS2) and the cut-out sign (TS1). */
