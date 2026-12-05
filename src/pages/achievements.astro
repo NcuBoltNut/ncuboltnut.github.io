@@ -100,7 +100,6 @@ const milestones = byCategory('milestone');
         {data.photo && (robotVideoUrl(data.video) ? (
           <a href={robotVideoUrl(data.video)} target="_blank" rel="noopener" class:list={['box-photo', 'box-video', { wide: data.wide }]} aria-label={`在 YouTube 觀看 ${data.title} 影片`}>
             <img src={data.photo} alt={data.title} loading="lazy" />
-            <span class="play-badge" aria-hidden="true"></span>
             <span class="video-tab" aria-hidden="true">介紹影片</span>
           </a>
         ) : (
