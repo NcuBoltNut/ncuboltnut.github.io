@@ -294,7 +294,7 @@ img { max-width: 100%; display: block; }
 }
 .footer-brand { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; }
 .footer-logo { height: 32px; width: 32px; object-fit: contain; }
-.footer-name { font-family: var(--font-title); color: var(--ink); font-weight: 700; font-size: 13px; letter-spacing: 0.04em; }
+.footer-wordmark { height: 18px; width: auto; }
 .footer-motto { color: var(--muted2); font-size: 12px; font-style: italic; margin-bottom: 20px; }
 .footer-social { display: flex; justify-content: center; gap: 18px; margin-bottom: 16px; flex-wrap: wrap; }
 .footer-social a {

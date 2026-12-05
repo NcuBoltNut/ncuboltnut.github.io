@@ -48,7 +48,9 @@ const achievements = defineCollection({
     rank: z.string().optional(), // academic only — the rank/award badge text
     tags: z.array(z.string()).optional(), // robot only
     body: z.string().optional(), // may contain simple HTML (e.g. <strong>)
-    photo: z.string().optional(), // robot/academic only
+    photo: z.string().optional(), // competition tile / robot / academic image
+    videoUrl: z.string().url().optional(), // robot only — makes the photo a link to this video
+    wide: z.boolean().optional(), // robot only — photo is a 16:9 video cover
     photoStyle: z.string().optional(), // optional inline object-position override
     // order is scoped within a category, not global — each category
     // renders as its own section, so "first" only needs to mean first

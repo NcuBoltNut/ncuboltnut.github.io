@@ -7,5 +7,5 @@ tags:
   - "國研盃智慧機械競賽"
   - "機械爪設計"
 photo: "/robot-huntclaw.jpg"
-order: 1
+order: 3
 ---

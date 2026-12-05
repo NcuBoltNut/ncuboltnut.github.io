@@ -29,14 +29,21 @@ const milestones = byCategory('milestone');
   </section>
 
   <section class="ach-main fade-up-1">
-    {competitions.map(({ id, data }) => (
-      <div id={id} class="ach-record">
-        <span class="eyebrow" style="font-size:19px;">{data.subtitle}</span>
-        <h2>{data.title}</h2>
-        {data.body && <p><Fragment set:html={data.body} /></p>}
-        {data.date && <span class="ach-date-pill">{data.date}</span>}
-      </div>
-    ))}
+    <div class="ach-grid">
+      {competitions.map(({ id, data }) => (
+        <article id={id} class="ach-tile">
+          {data.photo && (
+            <div class="ach-tile-photo"><img src={data.photo} alt={data.title} loading="lazy" style={data.photoStyle} /></div>
+          )}
+          <div class="ach-tile-body">
+            <span class="eyebrow">{data.subtitle}</span>
+            <h2>{data.title}</h2>
+            {data.body && <p><Fragment set:html={data.body} /></p>}
+            {data.date && <span class="ach-date-pill">{data.date}</span>}
+          </div>
+        </article>
+      ))}
+    </div>
   </section>
 
   <section class="robot-section fade-up-2">
@@ -60,15 +67,16 @@ const milestones = byCategory('milestone');
             </p>
           )}
         </div>
-        {data.photo && (
-          <div class="box-photo"><img src={data.photo} alt={data.title} /></div>
-        )}
+        {data.photo && (data.videoUrl ? (
+          <a href={data.videoUrl} target="_blank" rel="noopener" class:list={['box-photo', 'box-video', { wide: data.wide }]} aria-label={`在 YouTube 觀看 ${data.title} 影片`}>
+            <img src={data.photo} alt={data.title} loading="lazy" />
+            <span class="play-badge" aria-hidden="true"></span>
+          </a>
+        ) : (
+          <div class:list={['box-photo', { wide: data.wide }]}><img src={data.photo} alt={data.title} loading="lazy" /></div>
+        ))}
       </div>
     ))}
-
-    <div style="text-align:center; margin-top:32px;">
-      <a href="https://www.youtube.com/watch?v=6lmuoDU2aDk" target="_blank" rel="noopener" class="btn btn-dark">Robot Reveal ↗</a>
-    </div>
   </section>
 
   <section class="academic-section fade-up-3">

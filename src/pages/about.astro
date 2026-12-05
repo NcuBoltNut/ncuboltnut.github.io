@@ -168,10 +168,11 @@ const alumniMembersByGeneration = Object.fromEntries(
       {sortedHistory.map((item) => (
         <div id={item.id} class:list={['timeline-item', { milestone: item.milestone }]}>
           <span class="timeline-dot"></span>
-          {item.milestone ? (
+          {item.milestone || item.award ? (
             <div class="timeline-meta">
               <span class="timeline-date">{item.date}</span>
-              <span class="milestone-tag">里程碑</span>
+              {item.milestone && <span class="milestone-tag">里程碑</span>}
+              {item.award && <span class="award-tag">獲獎</span>}
             </div>
           ) : (
             <span class="timeline-date">{item.date}</span>
