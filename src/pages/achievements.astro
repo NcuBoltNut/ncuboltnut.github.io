@@ -65,7 +65,7 @@ const milestones = byCategory('milestone');
               {data.subtitle && <span class="eyebrow">{data.subtitle}</span>}
             </div>
             <h2>{data.title}</h2>
-            {data.rank && <div class="academic-rank">{data.rank}</div>}
+            {data.category === 'academic' && data.rank && <div class="academic-rank">{data.rank}</div>}
             {data.body && <p><Fragment set:html={data.body} /></p>}
             {data.date && <span class="ach-date-pill">{data.date}</span>}
             <RelatedLinks links={related(data.event, 'achievement')} />

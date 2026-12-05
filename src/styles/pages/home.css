@@ -181,15 +181,45 @@
 /* ===================================================
    HOME — SPONSORS
    =================================================== */
-.sponsor-mini-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 20px; margin-bottom: 36px;
+.sponsor-marquee {
+  display: flex; overflow: hidden; margin-bottom: 36px;
+  /* fade the logos in and out at both edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
-.sponsor-mini-cell {
-  padding: 18px;
-  display: flex; align-items: center; justify-content: center; height: 64px;
+.sponsor-marquee-track {
+  list-style: none; display: flex; flex-shrink: 0; align-items: center; gap: 56px; padding-right: 56px;
+  animation: sponsorMarquee calc(var(--marquee-count, 8) * 4s) linear infinite;
 }
-.sponsor-mini-cell img { max-width: 100%; max-height: 64px; object-fit: contain; }
+.sponsor-marquee:hover .sponsor-marquee-track,
+.sponsor-marquee:focus-within .sponsor-marquee-track { animation-play-state: paused; }
+@keyframes sponsorMarquee { to { transform: translateX(-100%); } }
+.sponsor-mini-cell { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; height: 72px; }
+.sponsor-mini-cell a { display: flex; align-items: center; height: 100%; }
+.sponsor-mini-cell img { width: auto; max-width: 180px; max-height: 60px; object-fit: contain; }
+/* Reduced motion: no scrolling — show one wrapped row of logos instead. */
+@media (prefers-reduced-motion: reduce) {
+  .sponsor-marquee { -webkit-mask-image: none; mask-image: none; }
+  .sponsor-marquee-track { animation: none; flex-wrap: wrap; justify-content: center; flex-shrink: 1; gap: 28px 40px; padding-right: 0; }
+  .sponsor-marquee-track[aria-hidden="true"] { display: none; }
+}
+
+/* ===================================================
+   HOME — AWARDS (small tiles: competition + award)
+   =================================================== */
+.award-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+@media (max-width: 640px) { .award-mini-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } .award-mini { padding: 14px; } .award-mini-event { font-size: 12.5px; } .award-mini-award { font-size: 16px; } }
+.award-mini {
+  display: flex; flex-direction: column; gap: 10px; justify-content: space-between;
+  aspect-ratio: 1 / 1; padding: 20px; border: 2px solid var(--ink); background: var(--cream);
+  text-decoration: none; transition: background 0.25s ease, transform 0.25s ease;
+}
+.award-mini-event { font-size: 14px; font-weight: 700; color: var(--ink2); line-height: 1.5; }
+.award-mini-award { font-family: var(--font-title); font-size: clamp(18px, 2vw, 22px); font-weight: 900; color: var(--orange); line-height: 1.35; }
+.award-mini:hover, .award-mini:focus-visible { background: var(--ink); transform: translateY(-4px); }
+.award-mini:hover .award-mini-event, .award-mini:focus-visible .award-mini-event { color: rgba(255,255,255,0.8); }
+@media (prefers-reduced-motion: reduce) { .award-mini { transition: none; } .award-mini:hover { transform: none; } }
+
 .sponsor-cta {
   display: flex; align-items: center; justify-content: space-between;
   gap: 20px; flex-wrap: wrap; background: var(--ink); padding: 28px 32px;

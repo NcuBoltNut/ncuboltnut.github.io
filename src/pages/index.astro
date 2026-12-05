@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/pages/home.css';
-import '../styles/pages/achievements.css';
 import { getCollection } from 'astro:content';
 import { sponsors } from '../data/sponsors';
 
@@ -17,6 +16,17 @@ function formatDate(d: Date) {
 }
 
 const sortedSponsors = [...sponsors].sort((a, b) => a.order - b.order);
+
+// 競賽成就 teaser: one small tile per award — which competition, and what was won. Newest first.
+const awardTiles = (await getCollection('achievements'))
+  .filter((e) => (e.data.category === 'competition' || e.data.category === 'academic') && e.data.rank)
+  .sort((a, b) => b.data.order - a.data.order)
+  .map((e) => ({
+    id: e.id,
+    // A competition record's title is a headline; its event name is the subtitle. An academic record's title is the event.
+    event: e.data.category === 'competition' ? e.data.subtitle ?? e.data.title : e.data.title,
+    award: e.data.rank!,
+  }));
 ---
 
 <BaseLayout
@@ -117,15 +127,13 @@ const sortedSponsors = [...sponsors].sort((a, b) => a.order - b.order);
       </div>
       <a href="/achievements" class="row-head-link">查看完整成就 →</a>
     </div>
-    <div class="ach-record" style="margin-bottom:0;">
-      <span class="eyebrow" style="font-size:11px;">2026 國研盃智慧機械競賽</span>
-      <h3 style="font-size:clamp(19px,2.3vw,24px); font-weight:700; color:var(--ink); line-height:1.3; margin-bottom:16px;">「NCU BoltNut 獵爪清道夫」正式參賽</h3>
-      <p>在 2026 國研盃智慧機械競賽中展現紮實的機械設計與自動任務執行能力。<strong>江宜臻同學</strong>於英文演講競賽中榮獲<strong>第 2 名</strong>佳績。</p>
-      <div class="robot-tags" style="margin-top:0;">
-        <span>獵爪清道夫</span>
-        <span>自動任務型</span>
-        <span>2026.03.28</span>
-      </div>
+    <div class="award-mini-grid">
+      {awardTiles.map((tile) => (
+        <a href={`/achievements#${tile.id}`} class="award-mini">
+          <span class="award-mini-event">{tile.event}</span>
+          <span class="award-mini-award">{tile.award}</span>
+        </a>
+      ))}
     </div>
   </section>
 
@@ -134,13 +142,20 @@ const sortedSponsors = [...sponsors].sort((a, b) => a.order - b.order);
       <span class="eyebrow">Sponsors</span>
       <h2>贊助夥伴</h2>
     </div>
-    <div class="sponsor-mini-grid">
-      {sortedSponsors.map((sponsor) => (
-        sponsor.website ? (
-          <a class="sponsor-mini-cell" href={sponsor.website} target="_blank" rel="noopener"><img src={sponsor.logo} alt={sponsor.name} /></a>
-        ) : (
-          <div class="sponsor-mini-cell"><img src={sponsor.logo} alt={sponsor.name} /></div>
-        )
+    <div class="sponsor-marquee" style={`--marquee-count:${sortedSponsors.length}`}>
+      {[0, 1].map((copy) => (
+        // Two identical tracks loop seamlessly; the second is decorative only.
+        <ul class="sponsor-marquee-track" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {sortedSponsors.map((sponsor) => (
+            <li class="sponsor-mini-cell">
+              {sponsor.website ? (
+                <a href={sponsor.website} target="_blank" rel="noopener" tabindex={copy === 1 ? -1 : undefined}><img src={sponsor.logo} alt={copy === 1 ? '' : sponsor.name} /></a>
+              ) : (
+                <img src={sponsor.logo} alt={copy === 1 ? '' : sponsor.name} />
+              )}
+            </li>
+          ))}
+        </ul>
       ))}
     </div>
     <div class="sponsor-cta">
