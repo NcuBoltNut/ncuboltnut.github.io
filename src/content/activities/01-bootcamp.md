@@ -11,5 +11,5 @@ stats:
     label: "滿意度"
   - num: "2500+"
     label: "紀錄瀏覽"
-order: 10
+order: 12
 ---
