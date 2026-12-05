@@ -37,7 +37,6 @@ const isActive = (key: Props['active']) => (active === key ? 'active' : '');
         </div>
       </div>
     </div>
-    <a href="/media" class={isActive('media')}>影音</a>
     <a href="/achievements" class={isActive('achievements')}>歷史成就</a>
     <div class="nav-dropdown">
       <a href="/sponsors#sponsors" class:list={['nav-dropdown-trigger', isActive('sponsors')]}>贊助專區 <span class="nav-caret">▾</span></a>
@@ -48,6 +47,7 @@ const isActive = (key: Props['active']) => (active === key ? 'active' : '');
         </div>
       </div>
     </div>
+    <a href="/media" class={isActive('media')}>影音</a>
     <a href="/contact" class={isActive('contact')}>聯絡我們</a>
   </div>
   <button class="nav-toggle" aria-label="選單"><span></span><span></span><span></span></button>
@@ -64,13 +64,13 @@ const isActive = (key: Props['active']) => (active === key ? 'active' : '');
       <a href="/activities#news">最新動態</a>
       <a href="/activities#records">活動紀錄</a>
     </div>
-    <a href="/media">影音</a>
     <a href="/achievements">重大歷史成就</a>
     <button type="button" class="nav-mobile-group-toggle">贊助商專區 <span class="nav-caret">▾</span></button>
     <div class="nav-mobile-submenu">
       <a href="/sponsors#sponsors">贊助商介紹</a>
       <a href="/sponsors#sponsor-how">如何贊助我們</a>
     </div>
+    <a href="/media">影音</a>
     <a href="/contact">聯絡我們</a>
   </div>
 </nav>

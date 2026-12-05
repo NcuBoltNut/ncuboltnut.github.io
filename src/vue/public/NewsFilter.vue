@@ -42,7 +42,7 @@ function onKeydown(e: KeyboardEvent) {
 
 <template>
   <div @keydown="onKeydown">
-    <div class="news-tabs">
+    <div v-if="years.length > 2" class="news-tabs">
       <button
         v-for="year in years"
         :key="year"

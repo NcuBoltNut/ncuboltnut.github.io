@@ -20,6 +20,9 @@ const LABELS: Record<RelatedKind, string> = {
   video: '影音',
 };
 
+/** How many news posts /activities shows; older posts are not linked to. */
+export const NEWS_SHOWN = 4;
+
 const KIND_ORDER: RelatedKind[] = ['news', 'activity', 'achievement', 'history', 'video'];
 
 // Achievements of one event can span several categories; link to the most
@@ -41,7 +44,7 @@ export async function getRelated() {
   };
 
   const news = (await getCollection('news')).sort((a, b) => a.data.order - b.data.order);
-  news.forEach((e) => add(e.data.event, 'news', `/activities#${e.id}`));
+  news.slice(0, NEWS_SHOWN).forEach((e) => add(e.data.event, 'news', `/activities#${e.id}`));
 
   const activities = (await getCollection('activities')).sort((a, b) => a.data.order - b.data.order);
   activities.forEach((e) => add(e.data.event, 'activity', `/activities#${e.id}`));

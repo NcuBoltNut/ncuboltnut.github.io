@@ -6,7 +6,7 @@ import RelatedLinks from '../components/common/RelatedLinks.astro';
 import '../styles/pages/news.css';
 import '../styles/pages/activities.css';
 import { getCollection } from 'astro:content';
-import { getRelated } from '../lib/related';
+import { getRelated, NEWS_SHOWN } from '../lib/related';
 
 const related = await getRelated();
 
@@ -21,7 +21,7 @@ function formatDate(d: Date) {
   return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
 }
 
-const newsItems = newsEntries.map((entry, i) => ({
+const newsItems = newsEntries.slice(0, NEWS_SHOWN).map((entry, i) => ({
   id: entry.id,
   num: pad(i + 1),
   date: formatDate(entry.data.date),
