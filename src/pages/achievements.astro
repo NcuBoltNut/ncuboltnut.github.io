@@ -43,12 +43,17 @@ const milestones = byCategory('milestone');
   </section>
 
   <section class="ach-main fade-up-1">
-    <div class="filter-tabs ach-tabs" role="group" aria-label="篩選成就類別">
-      <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">全部</button>
-      <button type="button" class="filter-tab" data-filter="competition" aria-pressed="false">工程</button>
-      <button type="button" class="filter-tab" data-filter="academic" aria-pressed="false">學術</button>
+    <div class="ach-toolbar">
+      <div class="filter-tabs ach-tabs" role="group" aria-label="篩選成就類別">
+        <button type="button" class="filter-tab active" data-filter="competition" aria-pressed="true">工程</button>
+        <button type="button" class="filter-tab" data-filter="academic" aria-pressed="false">學術</button>
+      </div>
+      <div class="rail-arrows">
+        <button type="button" class="rail-arrow" data-dir="-1" aria-label="上一個">‹</button>
+        <button type="button" class="rail-arrow" data-dir="1" aria-label="下一個">›</button>
+      </div>
     </div>
-    <div class="ach-grid">
+    <div class="ach-rail" tabindex="0" aria-label="成就圖磚，可左右滑動">
       {awards.map(({ id, data }) => (
         <article id={id} class="ach-tile" data-kind={data.category}>
           {data.photo && (
@@ -120,21 +125,60 @@ const milestones = byCategory('milestone');
   </section>
 
   <script>
-    // 工程 / 學術 filter for the award tiles. Without JS every tile stays visible.
+    // 工程 / 學術 tabs + horizontal rail for the award tiles.
+    // Without JS every tile stays visible and the rail still scrolls.
+    const rail = document.querySelector<HTMLElement>('.ach-rail');
     const tabs = document.querySelectorAll<HTMLButtonElement>('.ach-tabs .filter-tab');
     const tiles = document.querySelectorAll<HTMLElement>('.ach-tile');
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const filter = tab.dataset.filter;
-        tabs.forEach((t) => {
-          const on = t === tab;
-          t.classList.toggle('active', on);
-          t.setAttribute('aria-pressed', String(on));
-        });
-        tiles.forEach((tile) => {
-          tile.hidden = filter !== 'all' && tile.dataset.kind !== filter;
-        });
+    const arrows = document.querySelectorAll<HTMLButtonElement>('.rail-arrow');
+    const smooth = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+    function updateArrows() {
+      if (!rail) return;
+      const max = rail.scrollWidth - rail.clientWidth - 2;
+      arrows.forEach((btn) => {
+        btn.disabled = Number(btn.dataset.dir) < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft >= max;
       });
-    });
+    }
+
+    function applyFilter(kind: string | undefined) {
+      tabs.forEach((t) => {
+        const on = t.dataset.filter === kind;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-pressed', String(on));
+      });
+      tiles.forEach((tile) => {
+        tile.hidden = tile.dataset.kind !== kind;
+      });
+      rail?.scrollTo({ left: 0 });
+      updateArrows();
+    }
+
+    tabs.forEach((tab) => tab.addEventListener('click', () => applyFilter(tab.dataset.filter)));
+
+    arrows.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        if (!rail) return;
+        const tile = rail.querySelector<HTMLElement>('.ach-tile:not([hidden])');
+        const step = tile ? tile.offsetWidth + 24 : rail.clientWidth * 0.8;
+        rail.scrollBy({ left: step * Number(btn.dataset.dir), behavior: smooth });
+      })
+    );
+    rail?.addEventListener('scroll', updateArrows, { passive: true });
+    window.addEventListener('resize', updateArrows);
+
+    // A link to one tile (e.g. /achievements#academic-speech) opens its tab and scrolls it into view.
+    function showHashTile() {
+      const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+      if (target?.classList.contains('ach-tile')) {
+        applyFilter(target.dataset.kind);
+        rail?.scrollTo({ left: target.offsetLeft }); // offsetLeft is relative to the rail (position: relative)
+        target.scrollIntoView({ block: 'start' });
+      } else {
+        applyFilter('competition');
+      }
+    }
+    showHashTile();
+    window.addEventListener('hashchange', showHashTile);
   </script>
 </BaseLayout>
