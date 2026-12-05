@@ -90,7 +90,10 @@ const awardTiles = (await getCollection('achievements'))
   )}
 
   <a href="/about" class="photo-band-full" aria-label="前往關於我們">
-    <img src="/photos/team-group-wide.webp" width="1920" height="576" alt="NCU BoltNut Robotics 團隊於 2026 TEL Robot Combat 合照" />
+    <picture>
+      <source media="(max-width: 700px)" srcset="/photos/tel2026-team.webp" width="864" height="486" />
+      <img src="/photos/team-group-wide.webp" width="1920" height="576" alt="NCU BoltNut Robotics 團隊於 2026 TEL Robot Combat 合照" />
+    </picture>
     <div class="photo-band-scrim"></div>
     <div class="photo-band-inner">
       <span class="eyebrow">The Team</span>
