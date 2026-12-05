@@ -1,8 +1,14 @@
 .social-section { max-width: var(--container-max); margin: 0 auto; padding: clamp(56px,8vw,88px) 32px 40px; }
+/* Email first: a full-width tile above the three social tiles on desktop, the first tile on phones. */
 .social-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  display: grid; grid-template-columns: 1fr;
   gap: 1px; background: var(--line2); border: 1px solid var(--line2);
 }
+@media (min-width: 761px) {
+  .social-grid { grid-template-columns: repeat(3, 1fr); }
+  .social-cell-email { grid-column: 1 / -1; }
+}
+.social-cell-email .social-handle { word-break: break-all; }
 .social-cell {
   background: var(--cream); padding: 32px 24px; text-decoration: none; color: var(--ink);
   display: flex; flex-direction: column; gap: 14px; transition: background 0.2s ease;
