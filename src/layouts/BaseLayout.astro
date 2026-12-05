@@ -1,6 +1,7 @@
 ---
 import Navbar from '../components/common/Navbar.astro';
 import Footer from '../components/common/Footer.astro';
+import IntroTransition from '../components/common/IntroTransition.astro';
 import '../styles/global.css';
 
 export interface Props {
@@ -19,6 +20,16 @@ const { title, description, navOverlay = false, navActive = 'none' } = Astro.pro
 <html lang="zh-TW">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      // Opening transition (IntroTransition.astro): skip before first paint if already seen this session or motion is reduced.
+      try {
+        if (sessionStorage.getItem('bn-intro-seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('no-intro');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('no-intro');
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -31,6 +42,7 @@ const { title, description, navOverlay = false, navActive = 'none' } = Astro.pro
     />
   </head>
   <body>
+    <IntroTransition />
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
     <Navbar overlay={navOverlay} active={navActive} />
 

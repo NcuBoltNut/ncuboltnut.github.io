@@ -1,0 +1,83 @@
+---
+/**
+ * Opening transition played once per browser session, on whichever page is
+ * opened first. White background; the page underneath fades in with the
+ * video's own fade-out.
+ *
+ * Source: 轉場.mov (ProRes 4444 with alpha, 75 frames at 29.97 fps). Its
+ * background turns opaque white at frame 40 and the whole frame fades out
+ * linearly over frames 61–74. The MP4 is that video composited on white and
+ * held on frame 60, so it plays in every browser; the fade is applied here to
+ * the whole overlay, frame by frame, which reproduces the original alpha.
+ *
+ * Skipped when the visitor has already seen it this session, prefers reduced
+ * motion, or the video cannot play. Click or Esc skips it.
+ * The early "is this skipped?" check lives in BaseLayout's <head> so a
+ * returning visitor never sees a white flash.
+ */
+---
+
+<noscript><style>.intro-overlay { display: none !important; } html { overflow: auto !important; }</style></noscript>
+<div class="intro-overlay" aria-hidden="true">
+  <video class="intro-video" src="/video/intro/intro-transition.mp4" muted playsinline preload="auto"></video>
+</div>
+
+<style>
+  .intro-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff; cursor: pointer;
+  }
+  .intro-video { width: 100%; height: 100%; object-fit: contain; }
+  :global(html.no-intro) .intro-overlay { display: none; }
+  :global(html:not(.no-intro)) { overflow: hidden; }
+</style>
+
+<script>
+  const FPS = 30000 / 1001;
+  const FADE_START = 60; // last fully opaque frame
+  const LAST_FRAME = 75; // fully transparent
+
+  const root = document.documentElement;
+  const overlay = document.querySelector<HTMLElement>('.intro-overlay');
+  const video = overlay?.querySelector<HTMLVideoElement>('video');
+
+  function finish() {
+    root.classList.add('no-intro');
+    overlay?.remove();
+    try { sessionStorage.setItem('bn-intro-seen', '1'); } catch {}
+  }
+
+  function setOpacityFor(time: number) {
+    const frame = time * FPS;
+    overlay!.style.opacity = String(Math.max(0, Math.min(1, (LAST_FRAME - frame) / (LAST_FRAME - FADE_START))));
+  }
+
+  if (!root.classList.contains('no-intro') && overlay && video) {
+    // Sync the fade to the frames actually shown; fall back to animation frames.
+    if ('requestVideoFrameCallback' in video) {
+      const onFrame = (_now: number, meta: { mediaTime: number }) => {
+        setOpacityFor(meta.mediaTime);
+        if (overlay.isConnected) video.requestVideoFrameCallback(onFrame);
+      };
+      video.requestVideoFrameCallback(onFrame);
+    } else {
+      const tick = () => {
+        setOpacityFor((video as HTMLVideoElement).currentTime);
+        if (overlay.isConnected) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    video.addEventListener('ended', finish);
+    video.addEventListener('error', finish);
+    overlay.addEventListener('click', finish);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') finish(); }, { once: true });
+    // Autoplay blocked or the file is slow to arrive: don't hold the page hostage.
+    video.play().catch(finish);
+    setTimeout(() => { if (overlay.isConnected && video.currentTime === 0) finish(); }, 2500);
+    setTimeout(() => { if (overlay.isConnected) finish(); }, 6000);
+  } else {
+    overlay?.remove();
+  }
+</script>
