@@ -17,15 +17,15 @@ function formatDate(d: Date) {
 
 const sortedSponsors = [...sponsors].sort((a, b) => a.order - b.order);
 
-// 競賽成就 teaser: one small tile per award — which competition, and what was won. Newest first.
+// 競賽成就 teaser: one small tile per competition — which one, and what was won (one line per award). Newest first.
 const awardTiles = (await getCollection('achievements'))
-  .filter((e) => (e.data.category === 'competition' || e.data.category === 'academic') && e.data.rank)
+  .filter((e) => e.data.awards?.length)
   .sort((a, b) => b.data.order - a.data.order)
   .map((e) => ({
     id: e.id,
     // A competition record's title is a headline; its event name is the subtitle. An academic record's title is the event.
     event: e.data.category === 'competition' ? e.data.subtitle ?? e.data.title : e.data.title,
-    award: e.data.rank!,
+    awards: e.data.awards!,
   }));
 ---
 
@@ -131,7 +131,9 @@ const awardTiles = (await getCollection('achievements'))
       {awardTiles.map((tile) => (
         <a href={`/achievements#${tile.id}`} class="award-mini">
           <span class="award-mini-event">{tile.event}</span>
-          <span class="award-mini-award">{tile.award}</span>
+          <span class="award-mini-award">
+            {tile.awards.map((award) => <span>{award}</span>)}
+          </span>
         </a>
       ))}
     </div>

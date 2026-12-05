@@ -207,17 +207,17 @@
 /* ===================================================
    HOME — AWARDS (small tiles: competition + award)
    =================================================== */
-.award-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
-@media (max-width: 640px) { .award-mini-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } .award-mini { padding: 14px; } .award-mini-event { font-size: 12.5px; } .award-mini-award { font-size: 16px; } }
+.award-mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
 .award-mini {
-  display: flex; flex-direction: column; gap: 10px; justify-content: space-between;
-  aspect-ratio: 1 / 1; padding: 20px; border: 2px solid var(--ink); background: var(--cream);
+  display: flex; flex-direction: column; justify-content: center; gap: 6px;
+  min-height: 96px; padding: 14px 18px; border: 2px solid var(--ink); background: var(--cream);
   text-decoration: none; transition: background 0.25s ease, transform 0.25s ease;
 }
-.award-mini-event { font-size: 14px; font-weight: 700; color: var(--ink2); line-height: 1.5; }
-.award-mini-award { font-family: var(--font-title); font-size: clamp(18px, 2vw, 22px); font-weight: 900; color: var(--orange); line-height: 1.35; }
-.award-mini:hover, .award-mini:focus-visible { background: var(--ink); transform: translateY(-4px); }
-.award-mini:hover .award-mini-event, .award-mini:focus-visible .award-mini-event { color: rgba(255,255,255,0.8); }
+.award-mini-event { font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.4; }
+.award-mini-award { display: flex; flex-direction: column; gap: 2px; }
+.award-mini-award span { font-size: 16px; font-weight: 900; color: var(--orange); line-height: 1.35; }
+.award-mini:hover, .award-mini:focus-visible { background: var(--ink); transform: translateY(-3px); }
+.award-mini:hover .award-mini-event, .award-mini:focus-visible .award-mini-event { color: rgba(255,255,255,0.75); }
 @media (prefers-reduced-motion: reduce) { .award-mini { transition: none; } .award-mini:hover { transform: none; } }
 
 .sponsor-cta {

@@ -6,7 +6,10 @@
 .media-thumb:hover img, .media-thumb:focus-visible img { transform: scale(1.04); }
 .media-card-body { padding: 20px 22px 24px; }
 .media-date { font-family: var(--font-title); font-size: 12px; color: var(--orange); letter-spacing: 0.1em; }
-.media-card h2 { font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.4; margin-top: 6px; }
+.media-section + .media-section { margin-top: clamp(48px,6vw,72px); }
+.media-section { scroll-margin-top: var(--navbar-height); }
+.media-section .section-head { margin-bottom: 24px; }
+.media-card h3 { font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.4; margin-top: 6px; }
 .media-more { text-align: center; margin-top: 40px; }
 
 .media-thumb:hover .play-badge, .media-thumb:focus-visible .play-badge { background: var(--ink); }

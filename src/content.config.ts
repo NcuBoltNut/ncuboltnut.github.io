@@ -51,7 +51,9 @@ const achievements = defineCollection({
     title: z.string(),
     subtitle: z.string().optional(), // tile eyebrow (competition/academic) / robot's robot-sub
     date: z.string().optional(), // competition/academic — free-text date pill, e.g. "2025年12月6日"
-    rank: z.string().optional(), // competition/academic — award text (academic shows it big on its tile; the homepage shows it for both)
+    rank: z.string().optional(), // academic only — the rank/award shown big on its tile
+    // Homepage 競賽成就 tile: one line per award. Records without it are left off the homepage.
+    awards: z.array(z.string()).optional(),
     tags: z.array(z.string()).optional(), // robot only
     body: z.string().optional(), // may contain simple HTML (e.g. <strong>)
     photo: z.string().optional(), // competition tile / robot / academic image
