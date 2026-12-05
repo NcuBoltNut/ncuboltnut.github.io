@@ -26,9 +26,9 @@ const sortedSponsors = [...sponsors].sort((a, b) => a.order - b.order);
       {sortedSponsors.map((sponsor) => (
         <div class="sponsor-detail-row">
           {sponsor.website ? (
-            <a class="sponsor-detail-logo" href={sponsor.website} target="_blank" rel="noopener"><img src={sponsor.logo} alt={`${sponsor.name} 官方網站`} /></a>
+            <a class="sponsor-detail-logo" href={sponsor.website} target="_blank" rel="noopener"><img src={sponsor.logo} alt={`${sponsor.name} 官方網站`} loading="lazy" decoding="async" /></a>
           ) : (
-            <div class="sponsor-detail-logo"><img src={sponsor.logo} alt={`${sponsor.name} Logo`} /></div>
+            <div class="sponsor-detail-logo"><img src={sponsor.logo} alt={`${sponsor.name} Logo`} loading="lazy" decoding="async" /></div>
           )}
           <div class="sponsor-detail-text">
             <p class="name">{sponsor.name}<span>　{sponsor.nameEn}</span></p>

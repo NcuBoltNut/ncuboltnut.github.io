@@ -6,7 +6,7 @@ tags:
   - "自動任務型"
   - "國研盃智慧機械競賽"
   - "機械爪設計"
-photo: "/robot-huntclaw.jpg"
+photo: "/robot-huntclaw.webp"
 event: "sdc2026"
 order: 3
 ---

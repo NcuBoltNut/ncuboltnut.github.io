@@ -22,6 +22,8 @@ function go(delta: number) {
         :src="photo"
         :alt="alt"
         class="gallery-slide"
+        loading="lazy"
+        decoding="async"
         :class="{ active: i === active }"
       />
     </div>

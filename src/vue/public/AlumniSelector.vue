@@ -41,7 +41,7 @@ const rest = computed(() => selectedMembers.value.filter((m) => !m.isLeader));
 
   <div v-if="selected" class="alumni-result">
     <div v-if="leader" class="leader-card">
-      <div class="leader-photo"><img :src="leader.photo" :alt="leader.name" :style="leader.photoStyle" /></div>
+      <div class="leader-photo"><img :src="leader.photo" :alt="leader.name" loading="lazy" decoding="async" :style="leader.photoStyle" /></div>
       <div>
         <p class="name">{{ leader.name }}</p>
         <p class="class">{{ leader.class }}</p>
@@ -50,7 +50,7 @@ const rest = computed(() => selectedMembers.value.filter((m) => !m.isLeader));
     </div>
     <div class="member-grid">
       <div v-for="member in rest" :key="member.id" class="member-cell">
-        <div class="member-photo"><img :src="member.photo" :alt="member.name" :style="member.photoStyle" /></div>
+        <div class="member-photo"><img :src="member.photo" :alt="member.name" loading="lazy" decoding="async" :style="member.photoStyle" /></div>
         <p class="name">{{ member.name }}</p>
         <p class="class">{{ member.class }}</p>
         <p class="role" :class="{ tag: member.roleTag }">{{ member.role }}</p>

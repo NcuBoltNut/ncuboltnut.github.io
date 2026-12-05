@@ -19,7 +19,8 @@
 
 <noscript><style>.intro-overlay { display: none !important; } html { overflow: auto !important; }</style></noscript>
 <div class="intro-overlay" aria-hidden="true">
-  <video class="intro-video" src="/video/intro/intro-transition.mp4" muted playsinline preload="auto"></video>
+  <!-- src is set by the script only when the intro actually plays, so returning visitors never download it. -->
+  <video class="intro-video" data-src="/video/intro/intro-transition.mp4" muted playsinline preload="auto"></video>
 </div>
 
 <style>
@@ -64,6 +65,7 @@
   }
 
   if (!root.classList.contains('no-intro') && overlay && video) {
+    video.src = video.dataset.src!;
     // Sync the fade to the frames actually shown; fall back to animation frames.
     if ('requestVideoFrameCallback' in video) {
       const onFrame = (_now: number, meta: { mediaTime: number }) => {
