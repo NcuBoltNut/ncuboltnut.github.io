@@ -19,7 +19,7 @@ export const members: Member[] = [
   { id: 'linby', name: '林柏瑜', generation: 'gen-02', class: '機械三A', role: '公關部幹部', isLeader: false, roleTag: false, photo: '/photos/member-linby.jpg', order: 5 },
   { id: 'qiuyue', name: '邱月', generation: 'gen-02', class: '機械三B', role: '美宣部長', isLeader: false, roleTag: false, photo: '/photos/member-qiuyue.jpg', order: 6 },
   { id: 'lanse', name: '藍士恩', generation: 'gen-02', class: '機械三B', role: '公關組幹部', isLeader: false, roleTag: false, photo: '/photos/member-lanse.jpg', order: 7 },
-  { id: 'suzh', name: '蘇子皓', generation: 'gen-03', class: '機械二C', role: '工程部儲備幹部', isLeader: false, roleTag: false, photo: '/photos/member-suzh.jpg', order: 1 },
+  { id: 'suzh', name: '蘇子皓', generation: 'gen-03', class: '機械二C', role: '工程部儲備幹部', isLeader: false, roleTag: false, photo: '/photos/member-suzh.webp', order: 1 },
   { id: 'weixe', name: '魏絃恩', generation: 'gen-03', class: '資工二A', role: '工程部儲備幹部', isLeader: false, roleTag: false, photo: '/photos/member-weixe.webp', order: 2 },
   { id: 'wuyt', name: '吳祐霆', generation: 'gen-03', class: '機械二A', role: '總務部儲備幹部', isLeader: false, roleTag: false, photo: '/photos/member-wuyt.jpg', order: 3 },
   { id: 'jiangyz', name: '江宜臻', generation: 'gen-03', class: '機械二A', role: '公關部儲備幹部', isLeader: false, roleTag: false, photo: '/photos/member-jiangyz.jpg', order: 4 },
