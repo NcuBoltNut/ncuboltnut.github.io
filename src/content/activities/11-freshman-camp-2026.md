@@ -1,6 +1,6 @@
 ---
 title: "2026 大一新生體驗營"
-dateLabel: "2026.09.04 · 機械系館 221 · NCU"
+dateLabel: "2026.09.04 · FRESHMAN CAMP"
 photos:
   - "/photos/freshman-camp-2026-team-intro.webp"
   - "/photos/freshman-camp-2026-assembly-1.webp"
