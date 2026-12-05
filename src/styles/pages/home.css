@@ -21,7 +21,14 @@ html.hero-wait .hero-sign { transform: translateY(100%); }
 html.hero-play .hero-sign { animation: signIn 1.1s cubic-bezier(.22,.8,.3,1) both; }
 @keyframes signIn { from { transform: translateY(100%); } to { transform: none; } }
 /* Portrait screens crop most of the width: keep the whole sign (right side of the photo) in frame. */
-@media (max-aspect-ratio: 1/1) { .hero-media-wrap img { object-position: 90% center; } }
+/* Portrait screens: no room beside the sign, so stack them: text on top, the sign in its own
+   band at the bottom (the sky layer stays full-bleed). The text reserves the band below the sign top (~22% down the image). */
+@media (max-aspect-ratio: 1/1) {
+  .hero { --sign-h: min(56vh, 560px); align-items: flex-start; }
+  .hero-sky { object-position: 90% center; }
+  .hero-media-wrap .hero-sign { top: auto; height: var(--sign-h); object-position: 86% center; }
+  .hero .hero-inner { padding: calc(var(--navbar-height) + 16px) 24px calc(var(--sign-h) * 0.78); }
+}
 .hero-inner {
   position: relative; z-index: 2;
   max-width: var(--container-max); margin: 0 auto; width: 100%;
