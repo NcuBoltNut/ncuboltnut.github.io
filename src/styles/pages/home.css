@@ -7,21 +7,19 @@
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  background: #141414 url('/images/hero/hero-poster.webp') center / cover no-repeat;
+  background: #3d86d6;
 }
-.hero-video-wrap { position: absolute; inset: 0; overflow: hidden; }
-.hero-video-wrap { transform-origin:center center; will-change:transform,opacity; }
-.hero-video-wrap video {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
+.hero-media-wrap { position: absolute; inset: 0; overflow: hidden; transform-origin: center center; will-change: transform, opacity; }
+.hero-media-wrap img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover;
+  object-position: 72% center;
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero-video-wrap video { display: none; }
-}
+/* Portrait screens crop most of the width: keep the whole sign (right side of the photo) in frame. */
+@media (max-aspect-ratio: 1/1) { .hero-media-wrap img { object-position: 90% center; } }
 .hero-scrim {
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.4) 40%, rgba(10,10,10,0.88) 100%);
+  background: linear-gradient(180deg, rgba(10,10,10,0.28) 0%, rgba(10,10,10,0.06) 35%, rgba(10,10,10,0.5) 100%);
 }
 .hero-inner {
   position: relative; z-index: 2;
@@ -41,18 +39,20 @@
   font-family: var(--font-title);
   font-weight: 900;
   font-size: clamp(48px, 9vw, 124px);
-  color: var(--orange);
+  color: #fff;
   margin-bottom: 4px;
   letter-spacing: -0.01em;
   line-height: 0.95;
 }
 .hero-pre{animation:heroEnter .7s ease .08s both}.hero-sub{animation:heroEnter .8s cubic-bezier(.2,.7,.2,1) .16s both}.hero-title{animation:heroEnter .8s cubic-bezier(.2,.7,.2,1) .24s both}.hero-tagline{animation:heroEnter .7s ease .34s both}.hero-cta{animation:heroEnter .7s ease .42s both}.hero-scroll{transition:opacity .25s}.photo-band-full img{transition:transform 5s cubic-bezier(.2,.7,.2,1)}.photo-band-full:hover img{transform:scale(1.035)}.sponsor-mini-cell img,.sponsor-mini-cell:hover img{filter:none;opacity:1;transition:none;transform:none}@keyframes heroEnter{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.hero-pre,.hero-sub,.hero-title,.hero-tagline,.hero-cta{animation:none}.photo-band-full:hover img{transform:none}}
-.hero-sub .accent { color: var(--orange); }
+.hero-sub .accent { color: #fff; }
+/* White title over a bright photo (sky, yellow sign on phones): a soft shadow keeps it legible. */
+.hero-sub, .hero-title, .hero-tagline { text-shadow: 0 2px 18px rgba(0,0,0,0.35), 0 1px 3px rgba(0,0,0,0.3); }
 .hero-title {
   font-family: var(--font-title);
   font-weight: 700;
   font-size: clamp(22px, 4vw, 35px);
-  color: var(--orange);
+  color: #fff;
   margin-bottom: 28px;
   letter-spacing: 0.02em;
 }

@@ -88,12 +88,12 @@ const { title, description, navOverlay = false, navActive = 'none' } = Astro.pro
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const progressBar = document.querySelector<HTMLElement>('.scroll-progress span');
       const hero = document.querySelector<HTMLElement>('.hero');
-      const heroVideo = hero?.querySelector<HTMLElement>('.hero-video-wrap');
+      const heroMedia = hero?.querySelector<HTMLElement>('.hero-media-wrap');
       const heroContent = hero?.querySelector<HTMLElement>('.hero-inner');
 
       const revealTargets = document.querySelectorAll<HTMLElement>('main > section:not(.hero):not([id^="sponsor"]), .activity-row, .ach-record, .robot-box, .academic-box, .info-cell, .member-group, .timeline-item, .social-cell');
       revealTargets.forEach((el, i) => { el.classList.add('motion-reveal'); el.style.setProperty('--reveal-delay', `${Math.min(i % 4, 3) * 55}ms`); });
-      const images = document.querySelectorAll<HTMLElement>('main img:not(.about-teaser-logo):not(.story-logo):not(.sponsor-mini-cell img):not(.sponsor-detail-logo img)');
+      const images = document.querySelectorAll<HTMLElement>('main img:not(.hero img):not(.about-teaser-logo):not(.story-logo):not(.sponsor-mini-cell img):not(.sponsor-detail-logo img)');
       images.forEach((img) => img.parentElement?.classList.add('motion-image'));
 
       const animateNumber = (el: HTMLElement) => {
@@ -141,10 +141,10 @@ const { title, description, navOverlay = false, navActive = 'none' } = Astro.pro
         const max = document.documentElement.scrollHeight - innerHeight;
         const pageProgress = max > 0 ? scrollY / max : 0;
         if (progressBar) progressBar.style.transform = `scaleX(${pageProgress})`;
-        if (hero && heroVideo && heroContent && !reducedMotion) {
+        if (hero && heroMedia && heroContent && !reducedMotion) {
           const p = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / hero.offsetHeight));
-          heroVideo.style.transform = `scale(${1 + p * .055})`;
-          heroVideo.style.opacity = String(1 - p * .68);
+          heroMedia.style.transform = `scale(${1 + p * .055})`;
+          heroMedia.style.opacity = String(1 - p * .68);
           heroContent.style.transform = `translateY(${-p * 48}px)`;
           heroContent.style.opacity = String(1 - p * 1.18);
         }
