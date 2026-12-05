@@ -52,10 +52,29 @@
   box-shadow: 0 8px 20px rgba(28,28,28,0.08);
 }
 .box-photo img { width: 100%; height: 100%; object-fit: cover; }
-.box-video { position: relative; display: block; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-.box-video:hover, .box-video:focus-visible { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(28,28,28,0.16); }
+.box-video { position: relative; display: block; --tab-w: 44px; }
+/* Hover: the cover slides left like a drawer being pulled open, revealing an orange 介紹影片 tab. */
+.robot-box .box-video img, .box-video .play-badge { transition: transform 0.35s cubic-bezier(.2,.7,.2,1); }
+.video-tab {
+  position: absolute; top: 0; right: 0; bottom: 0; width: var(--tab-w);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--orange); color: #fff;
+  writing-mode: vertical-rl; font-size: 15px; font-weight: 700; letter-spacing: 0.3em;
+  transform: translateX(100%); transition: transform 0.35s cubic-bezier(.2,.7,.2,1);
+  z-index: 4; /* above the global image-reveal overlay */
+}
+/* .robot-box prefix: must outrank global .motion-image.motion-in img { transform: scale(1) }, which loads later. */
+.robot-box .box-video:hover img, .robot-box .box-video:focus-visible img { transform: translateX(calc(var(--tab-w) * -1)); }
+.box-video:hover .play-badge, .box-video:focus-visible .play-badge { transform: translate(calc(-50% - var(--tab-w) / 2), -50%); }
+.box-video:hover .video-tab, .box-video:focus-visible .video-tab { transform: translateX(0); }
+/* Touch screens have no hover: keep the tab open so the video is discoverable. */
+@media (hover: none) {
+  .robot-box .box-video img { transform: translateX(calc(var(--tab-w) * -1)); }
+  .box-video .play-badge { transform: translate(calc(-50% - var(--tab-w) / 2), -50%); }
+  .box-video .video-tab { transform: translateX(0); }
+}
 .box-photo.wide { aspect-ratio: 16 / 9; flex-basis: 360px; max-width: 440px; }
 .box-video:hover .play-badge, .box-video:focus-visible .play-badge { background: var(--ink); }
-@media (prefers-reduced-motion: reduce) { .box-video { transition: none; } .box-video:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .robot-box .box-video img, .box-video .play-badge, .video-tab { transition: none; } }
 
 .academic-rank { font-family: var(--font-title); font-size: 32px; font-weight: 900; color: var(--orange); margin-bottom: 12px; }
