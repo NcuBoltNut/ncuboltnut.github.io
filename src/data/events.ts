@@ -13,6 +13,7 @@ export const events = {
   'sdc2026': '2026 國研盃智慧機械競賽',
   'course-expo-2026': '2026 中央大學課程博覽會',
   'freshman-camp-2026': '2026 大一新生體驗營',
+  'studio-2026': '團隊機器人研發工作室完成',
   'mechanism-workshop-2026': '機構設計工作坊',
   'tel-2026': '2026 東京威力科創機器人大賽',
 } as const;

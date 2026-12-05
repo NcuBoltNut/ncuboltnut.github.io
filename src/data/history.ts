@@ -26,6 +26,7 @@ export const history: HistoryItem[] = [
   { id: 'sdc2026-competition', date: '2026.03.28', title: '2026 國研盃智慧機械競賽', body: '「NCU BoltNut 獵爪清道夫」正式登上國研盃競賽舞台參賽；江宜臻同學於英文演講競賽中脫穎而出，榮獲第 2 名佳績。', milestone: false, award: true, event: 'sdc2026', order: 12 },
   { id: 'course-expo-2026', date: '2026.06.17', title: '2026 中央大學課程博覽會', body: '以社群展示內容參與課程博覽會，分享團隊機器人研究、競賽成果與人才培育歷程，榮獲「跨域世界開拓先鋒」優等獎。', milestone: false, award: true, event: 'course-expo-2026', order: 13 },
   { id: 'freshman-camp-2026', date: '2026.09.04', title: '2026 大一新生體驗營', body: '與機械系合作舉辦，38 名新生實際參與機器人組裝與對抗賽，問卷整體滿意度達 4.64 / 5，並帶動後續招生說明會與入隊面試報名。', milestone: false, event: 'freshman-camp-2026', order: 14 },
-  { id: 'mechanism-design-workshop', date: '2026.11', title: '機構設計工作坊', body: '從構想到設計、從設計到實現：帶領成員理解機構運動、結構配置與設計邏輯，將抽象想法逐步轉化為具體的工程方案，培養獨立思考、動手實作與解決問題的能力。', milestone: false, event: 'mechanism-workshop-2026', order: 15 },
-  { id: 'tel-robot-combat-2026', date: '2026.11.21', title: '2026 東京威力科創機器人大賽', body: '派出兩支隊伍參加第 11 屆東京威力科創機器人大賽（TEL Robot Combat），「Thunder Launcher」榮獲交流賽優勝獎與創意技術獎－佳作。', milestone: false, award: true, event: 'tel-2026', order: 16 },
+  { id: 'studio-complete', date: '2026.11', title: '團隊機器人研發工作室完成', body: '獲天鋼贊助工業級工作桌、工具櫃與系統化收納設備，並運用 IdeaNCU 補助添購電動工具，建置機器人組裝區、電控測試區、3D 列印區、零件管理區及功能測試區，團隊擁有正式的研發基地。', milestone: true, event: 'studio-2026', order: 15 },
+  { id: 'mechanism-design-workshop', date: '2026.11', title: '機構設計工作坊', body: '從構想到設計、從設計到實現：帶領成員理解機構運動、結構配置與設計邏輯，將抽象想法逐步轉化為具體的工程方案，培養獨立思考、動手實作與解決問題的能力。', milestone: false, event: 'mechanism-workshop-2026', order: 16 },
+  { id: 'tel-robot-combat-2026', date: '2026.11.21', title: '2026 東京威力科創機器人大賽', body: '派出兩支隊伍參加第 11 屆東京威力科創機器人大賽（TEL Robot Combat），「Thunder Launcher」榮獲交流賽優勝獎與創意技術獎－佳作。', milestone: false, award: true, event: 'tel-2026', order: 17 },
 ];
