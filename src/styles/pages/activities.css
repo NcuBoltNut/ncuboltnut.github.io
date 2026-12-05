@@ -1,3 +1,6 @@
+.activities-news { padding-top: clamp(56px,8vw,88px); padding-bottom: 8px; scroll-margin-top: var(--navbar-height); }
+.activities-news .section-head, .activity-list .section-head { margin-bottom: 8px; }
+#records { scroll-margin-top: var(--navbar-height); }
 .activity-list { max-width: var(--container-max); margin: 0 auto; padding: clamp(56px,8vw,88px) 32px 40px; display: grid; grid-template-columns: 1fr; gap: 32px; }
 .activity-row { background: var(--cream); border: 1px solid var(--line2); display: flex; align-items: stretch; flex-wrap: wrap; scroll-margin-top: calc(var(--navbar-height) + 16px); }
 .activity-row-photo { flex: 1 1 45%; min-width: 240px; order: 2; }

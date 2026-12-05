@@ -11,5 +11,6 @@ stats:
     label: "課程"
   - num: "48hr+"
     label: "累積時數"
+event: "freshman-training-2025"
 order: 11
 ---

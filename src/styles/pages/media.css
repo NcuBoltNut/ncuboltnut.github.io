@@ -1,0 +1,13 @@
+.media-grid-wrap { max-width: var(--container-max); margin: 0 auto; padding: clamp(56px,8vw,88px) 32px clamp(64px,8vw,96px); }
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 28px; }
+.media-card { border: 1px solid var(--line2); background: var(--cream); display: flex; flex-direction: column; scroll-margin-top: calc(var(--navbar-height) + 16px); }
+.media-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); }
+.media-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+.media-thumb:hover img, .media-thumb:focus-visible img { transform: scale(1.04); }
+.media-card-body { padding: 20px 22px 24px; }
+.media-date { font-family: var(--font-title); font-size: 12px; color: var(--orange); letter-spacing: 0.1em; }
+.media-card h2 { font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.4; margin-top: 6px; }
+.media-more { text-align: center; margin-top: 40px; }
+
+.media-thumb:hover .play-badge, .media-thumb:focus-visible .play-badge { background: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .media-thumb img { transition: none; } .media-thumb:hover img { transform: none; } }

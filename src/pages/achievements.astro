@@ -2,6 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/pages/achievements.css';
 import { getCollection } from 'astro:content';
+import RelatedLinks from '../components/common/RelatedLinks.astro';
+import { getRelated } from '../lib/related';
+import { videos, videoUrl } from '../data/videos';
+
+const related = await getRelated();
+
+function robotVideoUrl(id: string | undefined) {
+  if (!id) return undefined;
+  const video = videos.find((v) => v.id === id);
+  if (!video) throw new Error(`Unknown video id "${id}" (see src/data/videos.ts)`);
+  return videoUrl(video);
+}
 
 const entries = await getCollection('achievements');
 
@@ -40,6 +52,7 @@ const milestones = byCategory('milestone');
             <h2>{data.title}</h2>
             {data.body && <p><Fragment set:html={data.body} /></p>}
             {data.date && <span class="ach-date-pill">{data.date}</span>}
+            <RelatedLinks links={related(data.event, 'achievement')} />
           </div>
         </article>
       ))}
@@ -66,9 +79,10 @@ const milestones = byCategory('milestone');
               <Fragment set:html={data.body} />
             </p>
           )}
+          <RelatedLinks links={related(data.event, 'achievement')} />
         </div>
-        {data.photo && (data.videoUrl ? (
-          <a href={data.videoUrl} target="_blank" rel="noopener" class:list={['box-photo', 'box-video', { wide: data.wide }]} aria-label={`在 YouTube 觀看 ${data.title} 影片`}>
+        {data.photo && (robotVideoUrl(data.video) ? (
+          <a href={robotVideoUrl(data.video)} target="_blank" rel="noopener" class:list={['box-photo', 'box-video', { wide: data.wide }]} aria-label={`在 YouTube 觀看 ${data.title} 影片`}>
             <img src={data.photo} alt={data.title} loading="lazy" />
             <span class="play-badge" aria-hidden="true"></span>
           </a>
@@ -90,6 +104,7 @@ const milestones = byCategory('milestone');
           <h3>{data.title}</h3>
           {data.rank && <div class="academic-rank">{data.rank}</div>}
           {data.body && <p><Fragment set:html={data.body} /></p>}
+          <RelatedLinks links={related(data.event, 'achievement')} />
         </div>
         {data.photo && (
           <div class="box-photo">

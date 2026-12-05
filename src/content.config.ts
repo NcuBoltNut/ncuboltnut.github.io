@@ -1,5 +1,9 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { eventKeys } from './data/events';
+
+// Shared event key: records about the same event link to each other.
+const event = z.enum(eventKeys).optional();
 
 const news = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
@@ -9,6 +13,7 @@ const news = defineCollection({
     summary: z.string(),
     linkText: z.string().optional(),
     linkHref: z.string().optional(),
+    event,
     order: z.number(),
   }),
 });
@@ -30,6 +35,7 @@ const activities = defineCollection({
       .optional(),
     linkText: z.string().optional(),
     linkHref: z.string().optional(),
+    event,
     order: z.number(),
   }),
 });
@@ -49,7 +55,8 @@ const achievements = defineCollection({
     tags: z.array(z.string()).optional(), // robot only
     body: z.string().optional(), // may contain simple HTML (e.g. <strong>)
     photo: z.string().optional(), // competition tile / robot / academic image
-    videoUrl: z.string().url().optional(), // robot only — makes the photo a link to this video
+    video: z.string().optional(), // robot only — id of a video in src/data/videos.ts; makes the photo link to it
+    event,
     wide: z.boolean().optional(), // robot only — photo is a 16:9 video cover
     photoStyle: z.string().optional(), // optional inline object-position override
     // order is scoped within a category, not global — each category

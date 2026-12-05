@@ -11,5 +11,6 @@ stats:
     label: "滿意度"
   - num: "2500+"
     label: "紀錄瀏覽"
+event: "summer-bootcamp-2025"
 order: 12
 ---

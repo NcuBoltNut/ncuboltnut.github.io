@@ -9,7 +9,7 @@ export interface Props {
   /** Transparent-over-hero navbar (homepage only). */
   navOverlay?: boolean;
   /** Which nav entry to highlight. */
-  navActive?: 'home' | 'news' | 'about' | 'activities' | 'achievements' | 'sponsors' | 'contact' | 'none';
+  navActive?: 'home' | 'about' | 'activities' | 'media' | 'achievements' | 'sponsors' | 'contact' | 'none';
 }
 
 const { title, description, navOverlay = false, navActive = 'none' } = Astro.props;

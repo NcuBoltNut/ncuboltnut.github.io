@@ -6,6 +6,10 @@ import { advisors } from '../data/advisors';
 import { generations } from '../data/generations';
 import { members } from '../data/members';
 import { history } from '../data/history';
+import RelatedLinks from '../components/common/RelatedLinks.astro';
+import { getRelated } from '../lib/related';
+
+const related = await getRelated();
 
 const sortedAdvisors = [...advisors].sort((a, b) => a.order - b.order);
 const sortedGenerations = [...generations].sort((a, b) => a.order - b.order);
@@ -179,6 +183,7 @@ const alumniMembersByGeneration = Object.fromEntries(
           )}
           <h3>{item.title}</h3>
           <p>{item.body}</p>
+          <RelatedLinks links={related(item.event, 'history')} />
         </div>
       ))}
     </div>
