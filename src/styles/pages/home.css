@@ -29,10 +29,6 @@ html.hero-play .hero-sign { animation: signIn 1.5s cubic-bezier(.25,.7,.25,1) bo
 }
 /* Portrait screens crop most of the width: keep the whole sign (right side of the photo) in frame. */
 @media (max-aspect-ratio: 1/1) { .hero-media-wrap img { object-position: 90% center; } }
-.hero-scrim {
-  position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(10,10,10,0.28) 0%, rgba(10,10,10,0.06) 35%, rgba(10,10,10,0.5) 100%);
-}
 .hero-inner {
   position: relative; z-index: 2;
   max-width: var(--container-max); margin: 0 auto; width: 100%;
