@@ -10,10 +10,22 @@
   background: #3d86d6;
 }
 .hero-media-wrap { position: absolute; inset: 0; overflow: hidden; transform-origin: center center; will-change: transform, opacity; }
+/* Two stacked layers on the same canvas (2048×1143): the sky (TS2) and the cut-out sign (TS1). */
 .hero-media-wrap img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover;
   object-position: 72% center;
+}
+/* Sign entrance: rises from below, overshoots and settles with a slight sway. Pivot ≈ the pole's foot. */
+.hero-sign { transform-origin: 82% 100%; }
+html.hero-wait .hero-sign { opacity: 0; transform: translateY(55%); }
+html.hero-play .hero-sign { animation: signIn 1.5s cubic-bezier(.25,.7,.25,1) both; }
+@keyframes signIn {
+  0%   { opacity: 0; transform: translateY(55%) rotate(-5deg); }
+  45%  { opacity: 1; }
+  62%  { transform: translateY(-2.5%) rotate(1.6deg); }
+  80%  { transform: translateY(0.6%) rotate(-0.6deg); }
+  100% { opacity: 1; transform: none; }
 }
 /* Portrait screens crop most of the width: keep the whole sign (right side of the photo) in frame. */
 @media (max-aspect-ratio: 1/1) { .hero-media-wrap img { object-position: 90% center; } }
@@ -44,7 +56,7 @@
   letter-spacing: -0.01em;
   line-height: 0.95;
 }
-.hero-pre{animation:heroEnter .7s ease .08s both}.hero-sub{animation:heroEnter .8s cubic-bezier(.2,.7,.2,1) .16s both}.hero-title{animation:heroEnter .8s cubic-bezier(.2,.7,.2,1) .24s both}.hero-tagline{animation:heroEnter .7s ease .34s both}.hero-cta{animation:heroEnter .7s ease .42s both}.hero-scroll{transition:opacity .25s}.photo-band-full img{transition:transform 5s cubic-bezier(.2,.7,.2,1)}.photo-band-full:hover img{transform:scale(1.035)}.sponsor-mini-cell img,.sponsor-mini-cell:hover img{filter:none;opacity:1;transition:none;transform:none}@keyframes heroEnter{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.hero-pre,.hero-sub,.hero-title,.hero-tagline,.hero-cta{animation:none}.photo-band-full:hover img{transform:none}}
+.hero-pre{animation:heroEnter .7s ease .08s both}.hero-sub{animation:heroEnter .8s cubic-bezier(.2,.7,.2,1) .16s both}.hero-title{animation:heroEnter .8s cubic-bezier(.2,.7,.2,1) .24s both}.hero-tagline{animation:heroEnter .7s ease .34s both}.hero-scroll{transition:opacity .25s}.photo-band-full img{transition:transform 5s cubic-bezier(.2,.7,.2,1)}.photo-band-full:hover img{transform:scale(1.035)}.sponsor-mini-cell img,.sponsor-mini-cell:hover img{filter:none;opacity:1;transition:none;transform:none}@keyframes heroEnter{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.hero-pre,.hero-sub,.hero-title,.hero-tagline{animation:none}.photo-band-full:hover img{transform:none}}
 .hero-sub .accent { color: #fff; }
 /* White title over a bright photo (sky, yellow sign on phones): a soft shadow keeps it legible. */
 .hero-sub, .hero-title, .hero-tagline { text-shadow: 0 2px 18px rgba(0,0,0,0.35), 0 1px 3px rgba(0,0,0,0.3); }
@@ -57,14 +69,13 @@
   letter-spacing: 0.02em;
 }
 .hero-tagline {
-  font-size: 15px; font-style: italic;
+  font-size: clamp(17px, 1.7vw, 21px); font-style: italic;
   color: rgba(255,255,255,0.8);
   border-left: 2px solid var(--orange);
   padding: 4px 0 4px 16px;
   margin-bottom: 36px;
-  max-width: 360px;
+  max-width: 480px;
 }
-.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
 .hero-scroll {
   position: absolute; bottom: 22px; left: 50%;
   transform: translateX(-50%);

@@ -23,9 +23,12 @@ const { title, description, navOverlay = false, navActive = 'none' } = Astro.pro
     <script is:inline>
       // Opening transition (IntroTransition.astro): skip before first paint if already seen this session or motion is reduced.
       try {
-        if (sessionStorage.getItem('bn-intro-seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (sessionStorage.getItem('bn-intro-seen') || reduced) {
           document.documentElement.classList.add('no-intro');
         }
+        // Homepage sign entrance (index.astro) waits for its cue; with reduced motion it just shows.
+        if (!reduced) document.documentElement.classList.add('hero-wait');
       } catch (e) {
         document.documentElement.classList.add('no-intro');
       }

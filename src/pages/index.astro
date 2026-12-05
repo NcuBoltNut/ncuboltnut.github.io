@@ -37,7 +37,8 @@ const awardTiles = (await getCollection('achievements'))
 >
   <section class="hero">
     <div class="hero-media-wrap">
-      <img src="/images/hero/title-screen.webp" alt="寫著「TIGHTEN THE NUTS」的 BoltNut 松鼠隊徽路標，立在藍天下" width="1376" height="768" fetchpriority="high" decoding="async" />
+      <img class="hero-sky" src="/images/hero/title-sky.webp" alt="" width="2048" height="1143" fetchpriority="high" decoding="async" />
+      <img class="hero-sign" src="/images/hero/title-sign.webp" alt="寫著「TIGHTEN THE NUTS」的 BoltNut 松鼠隊徽路標，立在藍天下" width="2048" height="1143" fetchpriority="high" decoding="async" />
     </div>
     <div class="hero-scrim"></div>
     <div class="hero-inner">
@@ -45,10 +46,6 @@ const awardTiles = (await getCollection('achievements'))
       <h1 class="hero-sub">NCU <span class="accent">Bolt</span>Nut</h1>
       <h1 class="hero-title">ROBOTICS</h1>
       <p class="hero-tagline">"Bolt together, Nuts going anywhere."</p>
-      <div class="hero-cta">
-        <a href="#about" class="btn btn-orange">關於我們 →</a>
-        <a href="/contact" class="btn btn-outline-white">聯絡我們</a>
-      </div>
     </div>
     <div class="hero-scroll">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -165,4 +162,22 @@ const awardTiles = (await getCollection('achievements'))
       <a href="/contact" class="btn btn-orange">聯絡我們 →</a>
     </div>
   </section>
+
+  <script>
+    // Sign entrance (TS1): plays once the page is visible — right away for a
+    // returning visitor, or when the opening transition starts fading out.
+    const root = document.documentElement;
+    const playSign = () => {
+      root.classList.add('hero-play');
+      root.classList.remove('hero-wait');
+    };
+    if (!root.classList.contains('hero-wait')) {
+      // reduced motion: nothing to play
+    } else if (root.classList.contains('no-intro')) {
+      requestAnimationFrame(playSign);
+    } else {
+      window.addEventListener('bn:intro-reveal', playSign, { once: true });
+      setTimeout(playSign, 6500); // safety net: never leave the sign hidden
+    }
+  </script>
 </BaseLayout>

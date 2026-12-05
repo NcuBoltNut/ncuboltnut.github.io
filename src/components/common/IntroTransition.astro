@@ -42,7 +42,16 @@
   const overlay = document.querySelector<HTMLElement>('.intro-overlay');
   const video = overlay?.querySelector<HTMLVideoElement>('video');
 
+  // Tell the page it is becoming visible (the homepage starts its sign entrance on this).
+  let revealed = false;
+  function reveal() {
+    if (revealed) return;
+    revealed = true;
+    window.dispatchEvent(new Event('bn:intro-reveal'));
+  }
+
   function finish() {
+    reveal();
     root.classList.add('no-intro');
     overlay?.remove();
     try { sessionStorage.setItem('bn-intro-seen', '1'); } catch {}
@@ -50,6 +59,7 @@
 
   function setOpacityFor(time: number) {
     const frame = time * FPS;
+    if (frame >= FADE_START) reveal();
     overlay!.style.opacity = String(Math.max(0, Math.min(1, (LAST_FRAME - frame) / (LAST_FRAME - FADE_START))));
   }
 
