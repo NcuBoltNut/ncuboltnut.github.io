@@ -49,8 +49,8 @@ const achievements = defineCollection({
     // uniform list (see achievements.astro).
     category: z.enum(['competition', 'robot', 'academic', 'milestone']),
     title: z.string(),
-    subtitle: z.string().optional(), // competition's eyebrow / robot's robot-sub
-    date: z.string().optional(), // competition only — free-text date pill, e.g. "2025年12月6日"
+    subtitle: z.string().optional(), // tile eyebrow (competition/academic) / robot's robot-sub
+    date: z.string().optional(), // competition/academic — free-text date pill, e.g. "2025年12月6日"
     rank: z.string().optional(), // academic only — the rank/award badge text
     tags: z.array(z.string()).optional(), // robot only
     body: z.string().optional(), // may contain simple HTML (e.g. <strong>)
@@ -59,9 +59,9 @@ const achievements = defineCollection({
     event,
     wide: z.boolean().optional(), // robot only — photo is a 16:9 video cover
     photoStyle: z.string().optional(), // optional inline object-position override
-    // order is scoped within a category, not global — each category
-    // renders as its own section, so "first" only needs to mean first
-    // within that section.
+    // order is scoped within a section: competition and academic records
+    // share one tile grid (工程/學術 tabs), so they share one ordering;
+    // robot and milestone records are each ordered on their own.
     order: z.number(),
   }),
 });

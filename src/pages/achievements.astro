@@ -26,6 +26,8 @@ function byCategory(category: 'competition' | 'robot' | 'academic' | 'milestone'
 const competitions = byCategory('competition');
 const robots = byCategory('robot');
 const academics = byCategory('academic');
+// Competition (工程) and academic (學術) records share one tile grid.
+const awards = [...competitions, ...academics].sort((a, b) => a.data.order - b.data.order);
 const milestones = byCategory('milestone');
 ---
 
@@ -41,15 +43,24 @@ const milestones = byCategory('milestone');
   </section>
 
   <section class="ach-main fade-up-1">
+    <div class="filter-tabs ach-tabs" role="group" aria-label="篩選成就類別">
+      <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">全部</button>
+      <button type="button" class="filter-tab" data-filter="competition" aria-pressed="false">工程</button>
+      <button type="button" class="filter-tab" data-filter="academic" aria-pressed="false">學術</button>
+    </div>
     <div class="ach-grid">
-      {competitions.map(({ id, data }) => (
-        <article id={id} class="ach-tile">
+      {awards.map(({ id, data }) => (
+        <article id={id} class="ach-tile" data-kind={data.category}>
           {data.photo && (
             <div class="ach-tile-photo"><img src={data.photo} alt={data.title} loading="lazy" style={data.photoStyle} /></div>
           )}
           <div class="ach-tile-body">
-            <span class="eyebrow">{data.subtitle}</span>
+            <div class="ach-tile-meta">
+              <span class="ach-kind">{data.category === 'academic' ? '學術' : '工程'}</span>
+              {data.subtitle && <span class="eyebrow">{data.subtitle}</span>}
+            </div>
             <h2>{data.title}</h2>
+            {data.rank && <div class="academic-rank">{data.rank}</div>}
             {data.body && <p><Fragment set:html={data.body} /></p>}
             {data.date && <span class="ach-date-pill">{data.date}</span>}
             <RelatedLinks links={related(data.event, 'achievement')} />
@@ -93,28 +104,6 @@ const milestones = byCategory('milestone');
     ))}
   </section>
 
-  <section class="academic-section fade-up-3">
-    <div class="section-rule section-head">
-      <span class="eyebrow">Academic</span>
-      <h2>學術成就</h2>
-    </div>
-    {academics.map(({ id, data }, i) => (
-      <div id={id} class="academic-box" style={i > 0 ? 'margin-top:24px;' : undefined}>
-        <div class="academic-box-text">
-          <h3>{data.title}</h3>
-          {data.rank && <div class="academic-rank">{data.rank}</div>}
-          {data.body && <p><Fragment set:html={data.body} /></p>}
-          <RelatedLinks links={related(data.event, 'achievement')} />
-        </div>
-        {data.photo && (
-          <div class="box-photo">
-            <img src={data.photo} alt={data.title} style={data.photoStyle} />
-          </div>
-        )}
-      </div>
-    ))}
-  </section>
-
   <section class="robot-section fade-up-3">
     <div class="section-rule section-head">
       <span class="eyebrow">Other Milestones</span>
@@ -129,4 +118,23 @@ const milestones = byCategory('milestone');
       ))}
     </div>
   </section>
+
+  <script>
+    // 工程 / 學術 filter for the award tiles. Without JS every tile stays visible.
+    const tabs = document.querySelectorAll<HTMLButtonElement>('.ach-tabs .filter-tab');
+    const tiles = document.querySelectorAll<HTMLElement>('.ach-tile');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const filter = tab.dataset.filter;
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-pressed', String(on));
+        });
+        tiles.forEach((tile) => {
+          tile.hidden = filter !== 'all' && tile.dataset.kind !== filter;
+        });
+      });
+    });
+  </script>
 </BaseLayout>
