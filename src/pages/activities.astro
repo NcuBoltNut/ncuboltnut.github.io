@@ -27,7 +27,6 @@ const newsItems = newsEntries.slice(0, NEWS_SHOWN).map((entry, i) => ({
   date: formatDate(entry.data.date),
   year: String(entry.data.date.getFullYear()),
   title: entry.data.title,
-  html: entry.data.summary,
   linkText: entry.data.linkText,
   linkHref: entry.data.linkHref,
   related: related(entry.data.event, 'news'),

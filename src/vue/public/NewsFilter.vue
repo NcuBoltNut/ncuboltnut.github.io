@@ -7,7 +7,6 @@ interface NewsItem {
   date: string;
   year: string;
   title: string;
-  html: string;
   linkText?: string;
   linkHref?: string;
   related?: { label: string; href: string }[];
@@ -64,7 +63,6 @@ function onKeydown(e: KeyboardEvent) {
             <span class="news-year-tag">{{ item.year }}</span>
           </div>
           <h3>{{ item.title }}</h3>
-          <p v-html="item.html"></p>
           <a v-if="item.linkHref" :href="item.linkHref" class="news-link">{{ item.linkText || '查看更多 →' }}</a>
           <nav v-if="item.related && item.related.length" class="related-links" aria-label="相關內容">
             <span class="related-links-label">相關</span>
